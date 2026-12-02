@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Release signing keys and local passwords must never be committed.
+*.jks
+*.keystore
+keystore.properties
+signing.properties
