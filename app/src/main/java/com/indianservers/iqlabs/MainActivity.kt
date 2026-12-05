@@ -97,7 +97,17 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { IQLabsTheme { IqLabApp() } }
+        setContent {
+            IQLabsTheme {
+                var introVisible by remember { mutableStateOf(savedInstanceState == null) }
+                val reduceIntroMotion = remember {
+                    getSharedPreferences("iq_lab_progress", Context.MODE_PRIVATE).getBoolean("reducedMotion", false)
+                }
+                if (introVisible) com.indianservers.iqlabs.ui.branding.CinematicSplash(
+                    reducedMotion = reduceIntroMotion, onFinished = { introVisible = false }
+                ) else IqLabApp()
+            }
+        }
     }
 }
 
@@ -205,6 +215,7 @@ private fun IqLabApp() {
     fun finishOnboarding() { store.onboardingDone = true; screen = Screen.Main() }
 
     IQLabsTheme(appColorTheme = appColorTheme) {
+        com.indianservers.iqlabs.ui.branding.BrandedAppFrame {
         when (val current = screen) {
             Screen.Onboarding -> OnboardingScreen(::finishOnboarding)
             is Screen.Main -> MainShell(
@@ -311,6 +322,7 @@ private fun IqLabApp() {
                 onRetry = { go(Screen.Play(current.id, sessions + 11)) },
                 onCatalogue = { go(Screen.Main(Tab.Games)) },
             )
+        }
         }
     }
 }

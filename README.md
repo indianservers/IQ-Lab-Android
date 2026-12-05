@@ -223,3 +223,12 @@ Each has 100 selectable levels and ten dynamically generated questions per sessi
 Existing local session metrics record accuracy, response time and selected level for the progress dashboard. Comprehension and memory recall contribute to exercise accuracy; they are not separately calibrated measures or validated IQ scores. Offline generation varies a bounded vocabulary and sentence templates, rather than producing arbitrary natural-language stories.
 
 Reading verification (28 October 2026): debug APK assembly and lint passed (zero errors, 65 warnings). All 21 selected catalogue, Reading Gym and quick-praise tests passed, including 15,000 Reading Gym questions across 1,500 game/level combinations. The unrelated full puzzle audit was stopped while running; no device UI verification was performed. Logs are in `app/build/verification/reading-*.log`.
+
+
+## Indian Servers branding and cinematic launch
+
+Every app route shares a persistent footer reading **Powered by Indian Servers** and **www.IndianServers.com**, including onboarding, Home, catalogue, settings, results and standalone game screens. The website opens the HTTPS site on an explicit tap. The shared frame reserves space for the credit and system navigation area rather than covering game controls.
+
+A finite 1,500 ms launch sequence uses the supplied neon brain artwork with a subtle camera pull-back, orbital light trails, drifting particles, lens sweep and title reveal. The platform launch icon uses the existing brain logo. The intro hides only the status bar, avoiding Android's first-run immersive-mode prompt; ordinary status-bar styling is restored afterwards. Reduced-motion mode shows a still version for the same duration. Resuming or recreating the activity does not replay the intro.
+
+Verified on 2 December 2026: four emulator UI tests cover the controlled 1.5-second handoff, reduced motion, persistent branding through page-content changes, real Home/catalogue/Arrow Escape/settings navigation and activity recreation. The normal debug APK builds, and release resources plus release Kotlin compile successfully. Full release signing and lint remain separate from these checks. Captured app screens and a cold-launch recording are in `app/build/branding-preview/`; build/test logs are in `app/build/verification/branding-*.log`.
